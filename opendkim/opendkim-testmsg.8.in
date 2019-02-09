@@ -1,7 +1,7 @@
 .TH opendkim-testmsg 8 "The Trusted Domain Project"
 .SH NAME
 .B opendkim-testmsg
-\- DKIM message tst
+\- DKIM message test
 .SH SYNOPSIS
 .B opendkim-testmsg
 [\-C] [\-d domain] [\-K] [\-k keypath] [\-s selector] [\-t path]
