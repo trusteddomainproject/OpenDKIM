@@ -3832,7 +3832,6 @@ dkim_eom_sign(DKIM *dkim)
 		                               DKIM_FEATURE_SHA256));
 		}
 
-		sig->sig_signature = (void *) dkim->dkim_keydata;
 		sig->sig_keytype = DKIM_KEYTYPE_RSA;
 
 		break;
@@ -3842,7 +3841,6 @@ dkim_eom_sign(DKIM *dkim)
 	  {
 		assert(sig->sig_hashtype == DKIM_HASHTYPE_SHA256);
 
-		sig->sig_signature = (void *) dkim->dkim_keydata;
 		sig->sig_keytype = DKIM_KEYTYPE_ED25519;
 
 		break;
@@ -3851,6 +3849,7 @@ dkim_eom_sign(DKIM *dkim)
 	  default:
 		assert(0);
 	}
+	sig->sig_signature = (void *) dkim->dkim_keydata;
 
 	/* construct the DKIM signature header to be canonicalized */
 	tmphdr = dkim_dstring_new(dkim, BUFRSZ, MAXBUFRSZ);
