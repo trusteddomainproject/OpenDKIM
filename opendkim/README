@@ -205,7 +205,7 @@ and deserve consideration.
 (a) When the MTA will be used for relaying emails, e.g. delivering to other
     hosts using the aliases mechanism, it is important not to break
     signatures inserted by the original sender.  This is particularly sensitive
-    particular when the sending domain has published a "reject" DMARC policy.
+    when the sending domain has published a "reject" DMARC policy.
 
     By default, sendmail quotes to address header fields when there are no
     quotes and the display part of the address contains a period or an
@@ -220,10 +220,10 @@ and deserve consideration.
 
 (b) As stated in sendmail's KNOWNBUGS file, sendmail truncates header field
     values longer than 256 characters, which could mean truncating the domain
-    of a long From: header field value and invalidating the signature.
-    You may wish to consider increasing MAXNAME in sendmail/conf.h to mitigate
-    changing the messages and invalidating their signatures.  This change
-    requires recompiling sendmail.
+    of a long header field value and invalidating the signature.  You may wish
+    to consider increasing MAXNAME in sendmail/conf.h to mitigate changing the
+    messages and invalidating their signatures.  This change requires recompiling
+    sendmail.
 
 (c) Similar to (a) above, sendmail may wrap very long single-line recipient
     fields for presentation purposes; for example:
@@ -309,7 +309,7 @@ precise, but "file:" is assumed if the value starts with a "/".
 
 
 HANDLING 8-BIT MESSAGES (sendmail)
-===================================
+==================================
 
 SMTP was not designed for handling of other than 7-bit ASCII, and the
 mechanisms to do so were added later.  There is considerable flexibility in
