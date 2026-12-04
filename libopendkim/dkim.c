@@ -3422,11 +3422,7 @@ dkim_eoh_sign(DKIM *dkim)
 		return status;
 
 	/* run the headers */
-	status = dkim_canon_runheaders(dkim);
-	if (status != DKIM_STAT_OK)
-		return status;
-
-	return DKIM_STAT_OK;
+	return dkim_canon_runheaders(dkim);
 }
 
 /*
