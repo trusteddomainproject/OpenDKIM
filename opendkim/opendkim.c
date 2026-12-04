@@ -57,6 +57,7 @@
 #include <regex.h>
 
 #ifdef USE_GNUTLS
+# include <gnutls/abstract.h>
 # include <gnutls/gnutls.h>
 # include <gnutls/crypto.h>
 #else /* USE_GNUTLS */
