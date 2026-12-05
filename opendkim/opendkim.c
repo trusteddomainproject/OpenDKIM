@@ -8049,36 +8049,24 @@ dkimf_config_load(struct config *data, struct dkimf_config *conf,
 	if (conf->conf_canonstr != NULL)
 	{
 		char *p;
-
 		p = strchr(conf->conf_canonstr, '/');
+		conf->conf_hdrcanon = dkim_name_to_code(dkim_table_canonicalizations,
+		                                        conf->conf_canonstr);
+		if (conf->conf_hdrcanon == -1)
+		{
+			snprintf(err, errlen,
+			         "unknown canonicalization algorithm \"%s\"",
+			         conf->conf_canonstr);
+			return -1;
+		}
+
 		if (p == NULL)
 		{
-			conf->conf_hdrcanon = dkim_name_to_code(dkim_table_canonicalizations,
-			                                        conf->conf_canonstr);
-			if (conf->conf_hdrcanon == -1)
-			{
-				snprintf(err, errlen,
-				         "unknown canonicalization algorithm \"%s\"",
-				         conf->conf_canonstr);
-				return -1;
-			}
-
 			conf->conf_bodycanon = DKIM_CANON_DEFAULT;
 		}
 		else
 		{
 			*p = '\0';
-
-			conf->conf_hdrcanon = dkim_name_to_code(dkim_table_canonicalizations,
-			                                        conf->conf_canonstr);
-			if (conf->conf_hdrcanon == -1)
-			{
-				snprintf(err, errlen,
-				         "unknown canonicalization algorithm \"%s\"",
-				         conf->conf_canonstr);
-				return -1;
-			}
-
 			conf->conf_bodycanon = dkim_name_to_code(dkim_table_canonicalizations,
 			                                         p + 1);
 			if (conf->conf_bodycanon == -1)
