@@ -30,7 +30,7 @@ typedef unsigned long cmap_elem_type;
 #define	CMAP_NBITS	 	(sizeof(cmap_elem_type) * CHAR_BIT)
 #define	CMAP_NELEMS	  	((1 + UCHAR_MAX) / CMAP_NBITS)
 #define	CMAP_INDEX(i)		((unsigned char)(i) / CMAP_NBITS)
-#define	CMAP_BIT(i)  		(1L << (unsigned char)(i) % CMAP_NBITS)
+#define	CMAP_BIT(i)  		((cmap_elem_type) 1 << (unsigned char)(i) % CMAP_NBITS)
 #define	CMAP_TST(ar, c)    	((ar)[CMAP_INDEX(c)] &  CMAP_BIT(c))
 #define	CMAP_SET(ar, c)    	((ar)[CMAP_INDEX(c)] |= CMAP_BIT(c))
 
