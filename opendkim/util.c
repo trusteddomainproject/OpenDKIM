@@ -639,7 +639,7 @@ dkimf_checkip(DKIMF_DB db, struct sockaddr *ip)
 			{
 				mask.s_addr = 0;
 				for (c = 0; c < bits; c++)
-					mask.s_addr |= htonl(1 << (31 - c));
+					mask.s_addr |= htonl((uint32_t)1 << (31 - c));
 			}
 
 			addr.s_addr = addr.s_addr & mask.s_addr;
