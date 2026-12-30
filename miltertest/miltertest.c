@@ -2734,6 +2734,9 @@ mt_header(lua_State *l)
 	char *name;
 	char *value;
 	struct mt_context *ctx;
+
+	/* Needs to be at least as long as MaximumHeaders, to support
+	 * tests that exceed it. */
 	static char buf[262144];
 
 	assert(l != NULL);
