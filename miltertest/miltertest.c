@@ -2734,7 +2734,10 @@ mt_header(lua_State *l)
 	char *name;
 	char *value;
 	struct mt_context *ctx;
-	char buf[BUFRSZ];
+
+	/* Needs to be at least as long as MaximumHeaders, to support
+	 * tests that exceed it. */
+	static char buf[262144];
 
 	assert(l != NULL);
 
@@ -2757,6 +2760,12 @@ mt_header(lua_State *l)
 	if (CHECK_MPOPTS(ctx, SMFIP_HDR_LEADSPC))
 		s++;
 #endif /* SMFIP_HDR_LEADSPC */
+
+	if (s + 1 > sizeof buf)
+	{
+		lua_pushstring(l, "mt.header(): header too long");
+		lua_error(l);
+	}
 
 	bp = buf;
 	memcpy(buf, name, strlen(name) + 1);
